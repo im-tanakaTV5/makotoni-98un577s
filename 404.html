@@ -162,7 +162,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* トップの写真 */
 .hero { position: relative; }
-.hero__photo { position: relative; overflow: hidden; height: calc(100svh - var(--head-h) - 124px); min-height: 400px; background: #B9BCBD; }
+.hero__photo { position: relative; overflow: hidden; height: calc(100svh - var(--head-h) - 92px); min-height: 400px; background: #B9BCBD; }
 .hero__photo img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 47% 40%; }
 .hero__blur { opacity: 0; }
 .js:not(.seen) .hero__blur { opacity: 1; }
@@ -170,26 +170,46 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .js .hero.is-focus .hero__blur { opacity: 0; transition: opacity 1.6s cubic-bezier(.45, 0, .2, 1); }
 .js .hero.is-focus .hero__sharp { filter: none; transition: filter 1.6s cubic-bezier(.3, 0, .2, 1); }
 .hero__title { display: block; text-align: center; }
-.hero__logo { position: absolute; left: 50%; bottom: calc(124px + 28px); transform: translateX(-50%); width: min(84vw, 820px); }
-.hero__line { display: flex; align-items: flex-end; justify-content: center; height: 62px; padding-bottom: 6px; font-family: var(--font-sub); font-size: 1rem; letter-spacing: .04em; line-height: 1.5; }
-html[lang="en"] .hero__line { letter-spacing: 0; font-size: 1.125rem; }
-.hero__song { display: flex; justify-content: center; height: 62px; font-family: var(--font-sub); }
-.hero__song a { display: inline-flex; align-items: center; height: 44px; }
-.hero__song span { white-space: pre; }
+.hero__logo { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); width: min(84vw, 820px); }
 @media (min-width: 900px) {
   /* 2人の顔が両方入る高さを優先。下の一行は画面のすぐ外に出る */
   .hero__photo { height: max(100svh - 72px, 52vw); min-height: 0; max-height: 66.6vw; }
   /* 2人の中央は写真の左から44.2%。少し広げて左端にそろえ、ページの中央に合わせる */
   .hero__photo img { width: 113.1%; object-position: 0 12%; }
-  .hero__logo { bottom: calc(76px + 1.4vw); width: min(48vw, 640px); }
-  .hero__line { position: absolute; left: var(--gut); bottom: 0; height: 76px; align-items: center; padding: 0; }
-  .hero__song { position: absolute; right: var(--gut); bottom: 0; height: 76px; align-items: center; }
-  .hero { padding-bottom: 76px; }
+  .hero__logo { bottom: 1.4vw; width: min(48vw, 640px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .js:not(.seen) .hero__blur { opacity: 0; }
   .js:not(.seen) .hero__sharp { filter: none; }
 }
+
+/* 写真の下の「Who We Are」。押すと紹介文が開く */
+.intro { background: var(--pitch); color: var(--cream); --rule: var(--night-rule); --ash: var(--cream-ash); }
+.intro__h { margin: 0; font: inherit; }
+.intro__btn {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; height: 92px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer;
+  font-family: var(--font-head); font-size: 1.5rem; line-height: 1.2;
+  transition: background-color .25s, color .25s;
+}
+.intro__arrow { transition: transform .35s ease; }
+.intro__arrow path { opacity: .45; animation: intro-arrow 2.1s infinite; }
+.intro__arrow path:nth-child(2) { animation-delay: .2s; }
+.intro__arrow path:nth-child(3) { animation-delay: .4s; }
+@keyframes intro-arrow { 0%, 55%, 100% { opacity: .45; } 20% { opacity: 1; } }
+.intro__btn:focus-visible { outline-offset: -6px; }
+.intro__btn[aria-expanded="true"] .intro__arrow { transform: rotate(180deg); }
+.intro__btn[aria-expanded="true"] .intro__arrow path { animation: none; opacity: .8; }
+@media (hover: hover) { .intro__btn:hover { background: var(--paper); color: var(--ink); } }
+.intro__line { margin-bottom: 1.5rem; text-align: center; color: var(--ash); }
+.intro__in { overflow: hidden; }
+.intro__in > .wrap { padding-top: 1.5rem; padding-bottom: 3.5rem; }
+.js .intro__panel { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .5s cubic-bezier(.3, 0, .2, 1), visibility 0s .5s; }
+.js .intro__panel .wrap { opacity: 0; transition: opacity .25s; }
+.js .intro.is-open .intro__panel { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+.js .intro.is-open .wrap { opacity: 1; transition: opacity .5s .15s; }
+@media (prefers-reduced-motion: reduce) { .intro__arrow, .js .intro__panel, .js .intro.is-open .wrap { transition: none; } .intro__arrow path { animation: none; opacity: .8; } }
+@media print { .js .intro__panel { grid-template-rows: 1fr; visibility: visible; } .js .intro__panel .wrap { opacity: 1; } }
 
 /* ライブ */
 .live { width: min(100%, 860px); margin-inline: auto; text-align: center; font-variant-numeric: lining-nums; }

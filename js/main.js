@@ -16,6 +16,12 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(focus, 3000);
   }
 
+  const intro = document.querySelector('.intro');
+  if (intro) {
+    const btn = intro.querySelector('.intro__btn');
+    btn.addEventListener('click', () => btn.setAttribute('aria-expanded', String(intro.classList.toggle('is-open'))));
+  }
+
   const menu = document.querySelector('.menu');
   const open = document.querySelector('.head__open');
   if (menu && open) {
