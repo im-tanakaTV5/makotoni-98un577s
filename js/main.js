@@ -16,6 +16,28 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(focus, 3000);
   }
 
+  // カメラの録画時間（時:分:秒:コマ・24コマ）。ピントが合ったら回り始め、写真が見えない間は止まる
+  const time = document.querySelector('.rec__time');
+  if (time && !still) {
+    let sum = 0, last = 0, shown = true;
+    const two = n => String(n).padStart(2, '0');
+    const tick = now => {
+      const rolling = shown && (document.documentElement.classList.contains('seen') || hero.classList.contains('is-focus'));
+      if (rolling && last) sum += Math.min(now - last, 100);
+      last = rolling ? now : 0;
+      const s = Math.floor(sum / 1000);
+      const text = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60, Math.floor(sum % 1000 * 24 / 1000)].map(two).join(':');
+      if (time.textContent !== text) time.textContent = text;
+      if (shown) requestAnimationFrame(tick);
+    };
+    new IntersectionObserver(([x]) => {
+      const was = shown;
+      shown = x.isIntersecting;
+      if (shown && !was) requestAnimationFrame(tick);
+    }).observe(hero);
+    requestAnimationFrame(tick);
+  }
+
   const intro = document.querySelector('.intro');
   if (intro) {
     const btn = intro.querySelector('.intro__btn');

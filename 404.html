@@ -30,7 +30,7 @@
   --fs-small: .875rem;
   --head-h: 64px;
   --gut: clamp(16px, 4vw, 48px);
-  --sec: 3.75rem;
+  --sec: 3.375rem;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -144,7 +144,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .note { margin-top: 2rem; text-align: center; font-size: var(--fs-small); color: var(--ash); }
 .note + .note { margin-top: .35rem; }
 @media (min-width: 1024px) {
-  :root { --sec: 5rem; }
+  :root { --sec: 4.5rem; }
   .h1 { margin-bottom: 3rem; }
   .h2 { margin-bottom: 2.5rem; }
 }
@@ -169,8 +169,22 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .js:not(.seen) .hero__sharp { filter: blur(7px); }
 .js .hero.is-focus .hero__blur { opacity: 0; transition: opacity 1.6s cubic-bezier(.45, 0, .2, 1); }
 .js .hero.is-focus .hero__sharp { filter: none; transition: filter 1.6s cubic-bezier(.3, 0, .2, 1); }
+/* カメラの画面。4隅の枠・REC・録画時間 */
+.rec { --in: 12px; --len: 20px; position: absolute; inset: 0; pointer-events: none; color: #fff; filter: drop-shadow(0 0 2px rgba(0, 0, 0, .5)); font: 600 .9375rem/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .08em; }
+.rec i { position: absolute; width: var(--len); height: var(--len); border: solid currentColor; border-width: 2px 0 0 2px; top: var(--in); left: var(--in); }
+.rec i:nth-child(2) { left: auto; right: var(--in); transform: scaleX(-1); }
+.rec i:nth-child(3) { top: auto; bottom: var(--in); transform: scaleY(-1); }
+.rec i:nth-child(4) { top: auto; left: auto; right: var(--in); bottom: var(--in); transform: scale(-1); }
+.rec p { position: absolute; }
+.rec__on { top: calc(var(--in) + 16px); left: calc(var(--in) + 16px); display: flex; align-items: center; gap: 8px; }
+.rec__on::before { content: ""; width: .8em; height: .8em; border-radius: 50%; background: currentColor; animation: rec-blink 1.2s steps(1) infinite; }
+.rec__time { right: calc(var(--in) + 14px); bottom: calc(var(--in) + 13px); font-size: .8125rem; }
+@keyframes rec-blink { 50% { opacity: 0; } }
+.js:not(.seen) .hero:not(.is-focus) .rec__on::before { animation: none; opacity: 0; }
+@media (min-width: 900px) { .rec { --in: 28px; --len: 40px; font-size: 1.25rem; } .rec__on { top: calc(var(--in) + 22px); left: calc(var(--in) + 24px); } .rec__time { right: calc(var(--in) + 24px); bottom: calc(var(--in) + 22px); font-size: 1.0625rem; } }
+@media (prefers-reduced-motion: reduce) { .rec__on::before { animation: none; } }
 .hero__title { display: block; text-align: center; }
-.hero__logo { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); width: min(84vw, 820px); }
+.hero__logo { position: absolute; left: 50%; bottom: 58px; transform: translateX(-50%); width: min(84vw, 820px); }
 @media (min-width: 900px) {
   /* 2人の顔が両方入る高さを優先。下の一行は画面のすぐ外に出る */
   .hero__photo { height: max(100svh - 72px, 52vw); min-height: 0; max-height: 66.6vw; }
@@ -183,7 +197,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .js:not(.seen) .hero__sharp { filter: none; }
 }
 
-/* 写真の下の「Who We Are」。押すと紹介文が開く */
+/* 写真の下の「Get to Know Us」。押すと紹介文が開く */
 .intro { background: var(--pitch); color: var(--cream); --rule: var(--night-rule); --ash: var(--cream-ash); }
 .intro__h { margin: 0; font: inherit; }
 .intro__btn {
